@@ -4,9 +4,10 @@
  *
  * Runs the shared validation pipeline in scripts/lib/validate-pipeline.mjs, which
  * mirrors how DSH itself reads an index: strict UTF-8, size bound, JSON parse,
- * JSON Schema, the official @deepseek-ai/dsh-plugin-market-index rules, and
- * repository icon-reference checks. It never executes plugin code and never
- * touches the network.
+ * the official @deepseek-ai/dsh-plugin-market-index rules (authoritative; the
+ * messages DSH reports), the JSON Schema structural pass, and repository
+ * icon-reference checks. It never executes plugin code and never touches the
+ * network.
  *
  * Usage:
  *   node scripts/validate-index.mjs [index-path] [--index-url <url>] [--schema <path>]
