@@ -11,7 +11,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -31,30 +31,32 @@ function tempDir() {
 }
 
 /**
- * Run a CLI script and capture its stdout and stderr via cmd.exe redirection.
- * Returns { status, stdout, stderr }; never throws for nonzero exits.
+ * Run a CLI script and capture its stdout and stderr via shell redirection
+ * (`> file 2> file`). `shell: true` resolves to cmd.exe on Windows and /bin/sh
+ * on Linux; both accept the same redirection syntax. The shell's own stdio is
+ * ignored, so the tests never rely on inherited pipes, which sandboxed
+ * environments commonly block. Returns { status, stdout, stderr }.
  */
 function runCli(script, args) {
   const runDir = mkdtempSync(join(tmpdir(), 'dsh-market-run-'));
   const outFile = join(runDir, 'stdout.txt');
   const errFile = join(runDir, 'stderr.txt');
-  const batch = join(runDir, 'run.cmd');
-  const command = [`"${NODE}"`, `"${script}"`, ...args.map(arg => `"${arg}"`)].join(' ');
-  writeFileSync(batch, `@echo off\r\n${command} > "${outFile}" 2> "${errFile}"\r\n`, 'utf8');
-  const result = spawnSync('cmd.exe', ['/d', '/c', batch], {
+  const quote = path => `"${path}"`;
+  const command = [
+    quote(NODE), quote(script), ...args.map(quote),
+    '>', quote(outFile), '2>', quote(errFile),
+  ].join(' ');
+  const result = spawnSync(command, {
     cwd: REPO_ROOT,
+    shell: true,
     stdio: 'ignore',
     timeout: 120_000,
   });
-  const stdout = exists(outFile) ? readFileSync(outFile, 'utf8') : '';
-  const stderr = exists(errFile) ? readFileSync(errFile, 'utf8') : '';
-  return { status: result.status, stdout, stderr };
-}
-
-function exists(path) {
-  const fd = openSync(path, 'a');
-  closeSync(fd);
-  return true;
+  return {
+    status: result.status,
+    stdout: readFileSync(outFile, 'utf8'),
+    stderr: readFileSync(errFile, 'utf8'),
+  };
 }
 
 /** Expect exit 0; returns { stdout, stderr }. */
