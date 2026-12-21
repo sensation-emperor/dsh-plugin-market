@@ -11,7 +11,7 @@
   "scripts": {
     "validate": "node scripts/validate-index.mjs",
     "build": "node scripts/build-index.mjs",
-    "test": "node --test --test-isolation=none tests/",
+    "test": "node --test --test-isolation=none \"tests/**/*.test.mjs\"",
     "check": "node scripts/validate-index.mjs && node scripts/build-index.mjs --check && node --test tests/"
   },
   "dependencies": {
