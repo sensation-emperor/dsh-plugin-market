@@ -1,12 +1,18 @@
 name: Deploy to GitHub Pages
 
-# Deploys the validated index to GitHub Pages. Runs only on the production branch
-# after the Validate workflow succeeds, so an invalid index can never be deployed.
+# Deploys the validated index to GitHub Pages from the production branch (main).
+# Triggers only on pushes that touch publishable files — index.json, icons/, docs/
+# — or a manual run, avoiding unnecessary rebuilds. The deploy job runs only after
+# the full validation pipeline in this workflow succeeds, so an invalid index can
+# never be deployed.
 on:
-  workflow_run:
-    workflows: [Validate]
-    types: [completed]
+  push:
     branches: [main]
+    paths:
+      - 'index.json'
+      - 'icons/**'
+      - 'docs/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,14 +25,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    name: Deploy index to GitHub Pages
-    # Skip when triggered by a failed Validate run (workflow_run fires for any result).
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+  validate:
+    name: Validate before deploying
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -35,15 +36,31 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 24
+          cache: npm
 
       - name: Install pinned dependencies
         run: npm ci --no-fund --no-audit
 
-      - name: Re-validate before publishing
-        run: |
-          npm run validate
-          npm run build -- --check
-          npm test
+      - name: Validate published index (JSON, schema, official DSH rules, icon refs)
+        run: npm run validate
+
+      - name: Check published index is current with sources/plugins.json
+        run: npm run build -- --check
+
+      - name: Run automated tests
+        run: npm test
+
+  deploy:
+    name: Deploy index to GitHub Pages
+    needs: validate
+    if: success()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
 
       # Stage exactly the validated files: index.json at the site root, the icons/
       # directory beside it (preserving relative icon paths), and docs/ for browsing.
