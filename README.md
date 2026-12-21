@@ -54,25 +54,26 @@ DSH reader applies. The empty catalog is explicitly validated and tested.
 
 ## Published index URL
 
-After the GitHub Pages deployment is configured and has run, the index is available at:
+The index is deployed and verified (2xx, zero redirects):
 
 ```
-https://<username>.github.io/<repo>/index.json
+https://sensation-emperor.github.io/dsh-plugin-market/index.json
 ```
 
-**Deployment status: not yet deployed.** This repository was built locally; the
-GitHub repository, Pages source, and first deployment still need to be created — see
-*Deployment* below and `docs/publishing.md`. Do not add the URL to DSH until the
-deploy workflow has completed and the URL has been verified to return the JSON
-directly (2xx, no redirects).
+**Deployment status: deployed.** GitHub Pages (workflow source) was enabled via the
+API, and the deploy workflow completed successfully; the live URL was verified to
+return this exact JSON with status `200` and no redirects, and the served bytes pass
+`npm run validate` against the official DSH rules. Pushes that touch publishable
+files re-deploy automatically after validation. See `docs/publishing.md`.
 
 ## Deployment
 
 1. Push this repository to GitHub (default branch `main`).
 2. In the repository settings: *Settings* → *Pages* → *Build and deployment* →
    *Source*: **GitHub Actions** (the one setting the API cannot set).
-3. Every push to `main` runs validation, then deploys `index.json` (+ `icons/`,
-   `docs/`) to GitHub Pages. Pull requests run validation and tests only.
+3. Every push and pull request runs validation and tests; pushes to `main` that
+   touch publishable files (`index.json`, `icons/`, `docs/`) then deploy to GitHub
+   Pages after their own validation gate passes.
 4. Verify: `curl -sS -o /dev/null -w "%{http_code} %{num_redirects}\n" https://<username>.github.io/<repo>/index.json`
    should print `200 0`.
 

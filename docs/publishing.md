@@ -34,17 +34,19 @@ this repository.
 
 Two workflows live in `.github/workflows/`:
 
-- **`validate.yml`** — on every push and pull request: install pinned dependencies,
-  `npm run validate` (JSON + schema + official validator), `npm run build --check`
-  (published index is current), `npm test` (52 automated tests). Any failure fails
-  the workflow; an invalid index can never be deployed because `deploy.yml` depends
-  on it.
+- **`validate.yml`** — on every push to `main`, every pull request, and manual
+  dispatch: install pinned dependencies, `npm run validate` (JSON + schema +
+  official validator), `npm run build --check` (published index is current),
+  `npm test` (52 automated tests). Any failure fails the workflow.
 
-- **`deploy.yml`** — after `validate.yml` succeeds on the production branch: build a
-  minimal artifact (`index.json`, `icons/` if present, `docs/` for browsing) and
-  deploy it with the official `actions/upload-pages-artifact` +
-  `actions/deploy-pages` actions. There is no build step that could diverge from the
-  repository: the exact validated `index.json` file is published byte for byte.
+- **`deploy.yml`** — on pushes to `main` that touch publishable files only
+  (`index.json`, `icons/**`, `docs/**`, the workflow itself), or manual dispatch:
+  re-runs the full validation pipeline as its first job, then deploys `index.json`
+  (+ `icons/`, `docs/`) with the official `actions/upload-pages-artifact` +
+  `actions/deploy-pages` actions. The deploy job is gated on the validation job
+  (`needs: validate`), so an invalid index can never reach Pages. There is no build
+  step that could diverge from the repository: the exact validated `index.json`
+  file is published byte for byte.
 
 The artifact layout mirrors the repository root so that relative icon references
 (`icons/foo.svg`) resolve against the published `index.json` without editing:
