@@ -1,0 +1,70 @@
+name: Deploy to GitHub Pages
+
+# Deploys the validated index to GitHub Pages. Runs only on the production branch
+# after the Validate workflow succeeds, so an invalid index can never be deployed.
+on:
+  workflow_run:
+    workflows: [Validate]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy index to GitHub Pages
+    # Skip when triggered by a failed Validate run (workflow_run fires for any result).
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install pinned dependencies
+        run: npm ci --no-fund --no-audit
+
+      - name: Re-validate before publishing
+        run: |
+          npm run validate
+          npm run build -- --check
+          npm test
+
+      # Stage exactly the validated files: index.json at the site root, the icons/
+      # directory beside it (preserving relative icon paths), and docs/ for browsing.
+      - name: Stage publishable files
+        run: |
+          mkdir -p _site
+          cp index.json _site/index.json
+          if [ -d icons ]; then
+            find icons -type f ! -name 'README.md' -exec cp --parents {} _site/ \;
+          fi
+          mkdir -p _site/docs
+          cp docs/*.md _site/docs/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

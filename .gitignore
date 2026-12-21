@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# npm debug logs and local caches
+*.log
+.tmp/
+.plugin-market-cache/
+
+# Generated deployment artifacts (built fresh by CI)
+dist/
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Keep editor config out of the published repository
+.vscode/
+.idea/

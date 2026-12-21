@@ -1,0 +1,41 @@
+name: Validate
+
+# Gate every change: an invalid index can never be merged or deployed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow_ref }}-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate index and run tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install pinned dependencies
+        run: npm ci --no-fund --no-audit
+
+      - name: Validate published index (JSON, schema, official DSH rules, icon refs)
+        run: npm run validate
+
+      - name: Check published index is current with sources/plugins.json
+        run: npm run build -- --check
+
+      - name: Run automated tests
+        run: npm test

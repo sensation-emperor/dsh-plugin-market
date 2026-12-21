@@ -1,0 +1,24 @@
+{
+  "name": "dsh-plugin-market",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal DeepSeek Harness plugin index: an empty, validated DSH Format 1 plugin market catalog with its publishing pipeline.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-index.mjs",
+    "build": "node scripts/build-index.mjs",
+    "test": "node --test --test-isolation=none tests/",
+    "check": "node scripts/validate-index.mjs && node scripts/build-index.mjs --check && node --test tests/"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.3.0-rc.4",
+    "semver": "7.8.6"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Personal DSH Plugin Market"
+  },
+  "description": {
+    "en": "A personal collection of DeepSeek Harness plugins."
+  },
+  "plugins": []
+}

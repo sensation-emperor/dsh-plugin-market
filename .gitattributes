@@ -1,0 +1,13 @@
+# Normalize all text files to LF in the repository and on checkout.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF (cmd.exe tolerates LF, but be explicit).
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never normalize generated or binary content.
+package-lock.json text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
