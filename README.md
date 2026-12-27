@@ -5,23 +5,26 @@ one static JSON catalog in the official DSH plugin index format 1, validated wit
 official DSH validator, and published over HTTPS via GitHub Pages for DSH's
 *Custom plugin indexes* feature (the **Discover** tab).
 
-**Marketplace status: empty by design.** The catalog contains zero plugins and is
-fully functional — validation, CI, and deployment are all active. Plugins will be
-added only after they have been verified; see `docs/adding-plugins.md`.
+**Marketplace status: first plugins listed.** The catalog lists `dsh-local-searxng`
+(self-hosted SearXNG search, git-hosted in `packages/dsh-local-searxng`) plus the
+npm packages `@liustack/modlens` and `@nanmicoder/dsh-agent-teams`. Every listing
+was verified against the real package/repo before being added; see
+`docs/adding-plugins.md`.
 
 ## Repository overview
 
 ```
 dsh-plugin-market/
-├── index.json                      # THE product: DSH format 1 index (empty catalog)
+├── index.json                      # THE product: DSH format 1 index
 ├── sources/plugins.json            # human-maintained source catalog (build input)
 ├── schemas/index.schema.json       # structural JSON Schema companion
+├── packages/dsh-local-searxng/     # git-hosted plugin package (installable by commit)
 ├── scripts/
 │   ├── validate-index.mjs          # npm run validate
 │   ├── build-index.mjs             # npm run build
 │   └── lib/validate-pipeline.mjs   # shared validation pipeline
 ├── tests/index-validation-tests/   # 52 automated tests (Node test runner)
-├── icons/                          # plugin icons (empty until the first plugin)
+├── icons/                          # plugin icons (one file per listed icon)
 ├── docs/                           # architecture, format, publishing, adding plugins
 └── .github/workflows/              # validate.yml (CI) + deploy.yml (GitHub Pages)
 ```
@@ -84,7 +87,7 @@ index": `docs/publishing.md`.
 
 1. Open DSH → **Plugins** → enable the **Custom plugin indexes** experimental bundle.
 2. Switch to **Discover** → **Add index source** → enter the published URL above.
-3. The market "Personal DSH Plugin Market" appears (empty until plugins are added).
+3. The market "Personal DSH Plugin Market" appears with its plugin catalog.
 
 ## Documentation
 

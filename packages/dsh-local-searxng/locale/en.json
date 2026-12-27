@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Local SearXNG search",
+    "description": "Self-hosted internet search through your own local SearXNG instance: no paid search API, no API keys, no external plugin service. Registers the search provider id local-searxng on the ctx.web seam; configure it in web search settings as provider local-searxng.",
+    "detail": "docs/DETAIL.md"
+  }
+}

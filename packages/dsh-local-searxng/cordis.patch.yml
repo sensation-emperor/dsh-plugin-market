@@ -1,0 +1,10 @@
+# dsh-local-searxng bundle patch: mount the plugin into a profile composition.
+#
+# The row id is arbitrary but stable; `web` and `web-search-deepseek` are the
+# ids used by the shipped composition rows. The plugin's `inject: ['web']`
+# activates only when the `web` service row (mounted by @deepseek-ai/dsh-web
+# through @deepseek-ai/dsh-base) is present.
+
+- insert:
+    - id: web-search-local-searxng
+      name: dsh-local-searxng

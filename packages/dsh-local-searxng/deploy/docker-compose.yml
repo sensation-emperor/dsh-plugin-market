@@ -1,0 +1,66 @@
+# Read the documentation before using the `docker-compose.yml` file:
+# https://docs.searxng.org/admin/installation-docker.html
+#
+# WARP sidecar: `searxng-core` and `searxng-valkey` share the network namespace
+# of the `warp` service (caomingjun/warp — official Cloudflare WARP client), so
+# ALL of their outbound traffic (including DNS) exits through the WARP tunnel,
+# independent of the host's WARP state. The published port therefore lives on
+# `warp` (the namespace owner); the host endpoint stays ${SEARXNG_HOST}:${SEARXNG_PORT}.
+
+name: searxng
+
+services:
+  warp:
+    container_name: searxng-warp
+    image: docker.io/caomingjun/warp:${SEARXNG_WARP_TAG:-2026.9.3927.0-2.12.0}
+    restart: always
+    # add removed rule back (https://github.com/opencontainers/runc/pull/3468)
+    device_cgroup_rules:
+      - 'c 10:200 rwm'
+    ports:
+      # The SearXNG image listens on $SEARXNG_PORT inside the container
+      # (env_file), so host and container ports must be the same variable.
+      - ${SEARXNG_HOST:+${SEARXNG_HOST}:}${SEARXNG_PORT:-8080}:${SEARXNG_PORT:-8080}
+    environment:
+      - WARP_SLEEP=2
+      # Optional WARP+ license key; the free plan does not need one:
+      # - WARP_LICENSE_KEY=your-license-key
+    cap_add:
+      # Docker already has these; kept for podman parity.
+      - MKNOD
+      - AUDIT_WRITE
+      # Required by the WARP client (tun device + routing).
+      - NET_ADMIN
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+    volumes:
+      - warp-data:/var/lib/cloudflare-warp
+
+  core:
+    container_name: searxng-core
+    image: docker.io/searxng/searxng:${SEARXNG_VERSION:-latest}
+    restart: always
+    network_mode: service:warp
+    depends_on:
+      - warp
+    env_file: ./.env
+    volumes:
+      - ./core-config/:/etc/searxng/:Z
+      - core-data:/var/cache/searxng/
+
+  valkey:
+    container_name: searxng-valkey
+    image: docker.io/valkey/valkey:9-alpine
+    command: valkey-server --save 300 1 --save 60 1000 --loglevel warning
+    restart: always
+    network_mode: service:warp
+    depends_on:
+      - warp
+    volumes:
+      - valkey-data:/data/
+
+volumes:
+  core-data:
+  valkey-data:
+  warp-data:

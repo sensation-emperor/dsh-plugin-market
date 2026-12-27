@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "本地 SearXNG 搜索",
+    "description": "通过你自建的本地 SearXNG 实例进行互联网搜索：无需付费搜索 API、无需 API 密钥、不依赖外部插件服务。插件在 ctx.web 接口上注册搜索提供者 local-searxng；在网页搜索设置中选择 local-searxng 即可启用。",
+    "detail": "docs/DETAIL.md"
+  }
+}

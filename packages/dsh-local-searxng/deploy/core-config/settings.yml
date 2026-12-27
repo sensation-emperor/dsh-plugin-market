@@ -1,0 +1,109 @@
+# SearXNG settings for the local DSH-Local-Web-Search instance.
+# Reference: https://docs.searxng.org/admin/settings/settings.html
+#
+# The official Docker image merges this file over the built-in defaults
+# (use_default_settings: true). Engine configuration stays untouched so the
+# upstream default engine set applies — change engines only with a reason.
+#
+# Engine curation (2026-12-17): the outbound path runs through the WARP
+# sidecar, whose shared Cloudflare egress IP is blocked or heavily throttled
+# by several engines (observed: persistent CAPTCHA from DuckDuckGo, "unusual
+# traffic" suspensions from Google, hard blocks from Qwant/Yep/Zapmeta and
+# friends). When enough engines are suspended at once, SearXNG returns zero
+# results and DSH reports "No results found" even though the service is
+# healthy.
+#
+# Two things matter in this SearXNG version:
+# 1. Most web engines ship DISABLED by default (default.disabled: true). The
+#    default pool for "general" searches is effectively duckduckgo + google
+#    cse, so a single engine suspension window can make every search empty.
+# 2. Engines are therefore explicitly enabled below when they were verified
+#    to answer from this egress (individual probes on 2026-12-17: bing,
+#    brave, yahoo, yandex, naver, mwmbl, wiby, 360search all returned real
+#    results), and explicitly disabled when they did not (google web, the
+#    duckduckgo family, the qwant family, yep, zapmeta, searchch, seznam,
+#    encyclosearch). google cse stays enabled (best coverage when healthy)
+#    but is no longer the only working engine.
+
+use_default_settings: true
+
+server:
+  # The real secret lives in the .env file (SEARXNG_SECRET), which the Compose
+  # file passes to the container as an environment variable. SearXNG overrides
+  # `server.secret_key` with that variable whenever it is set
+  # (searx/settings_defaults.py: SettingsValue(... environ_name='SEARXNG_SECRET')).
+  # The placeholder below is only a fallback for a deployment without .env;
+  # it is NOT the production secret. Never put real credentials in this file.
+  secret_key: "local-searxng-placeholder-replaced-by-env"
+  # This instance binds to 127.0.0.1 only and serves one user (the local DSH
+  # agent). The limiter would otherwise throttle repeated agent searches.
+  limiter: false
+  public_instance: false
+
+search:
+  # JSON output is mandatory for the DSH provider integration. SearXNG can
+  # return HTTP 403 for format=json when it is not enabled here.
+  formats:
+    - html
+    - json
+
+engines:
+  # Google web search (not the CSE engine): hard-blocked from the shared
+  # egress (0 results / captcha). google cse remains enabled and works.
+  - name: google
+    disabled: true
+  # DuckDuckGo family: persistent CAPTCHA from shared egress IPs.
+  - name: duckduckgo
+    disabled: true
+  - name: duckduckgo web
+    disabled: true
+  - name: duckduckgo news
+    disabled: true
+  - name: duckduckgo images
+    disabled: true
+  - name: duckduckgo videos
+    disabled: true
+  - name: duckduckgo weather
+    disabled: true
+  - name: ddg definitions
+    disabled: true
+  # Qwant family: hard-blocked from this egress.
+  - name: qwant
+    disabled: true
+  - name: qwant images
+    disabled: true
+  - name: qwant videos
+    disabled: true
+  # Other engines that consistently answer empty or fail from this egress.
+  - name: yep
+    disabled: true
+  - name: zapmeta
+    disabled: true
+  - name: searchch
+    disabled: true
+  - name: seznam
+    disabled: true
+  - name: encyclosearch
+    disabled: true
+  # Verified-working engines: explicitly enabled so the search pool survives
+  # google cse suspension windows ("unusual traffic", ~180 s each). Note that
+  # explicit `engines=` URL probes bypass the disabled flag, so testing via
+  # test-search.ps1 does NOT prove an engine is enabled for normal searches.
+  # To verify enabled state:
+  #   docker exec searxng-core sh -c 'cd /usr/local/searxng && PYTHONPATH=/usr/local/searxng ./.venv/bin/python -c "from searx import settings; [print(e[\"name\"], e.get(\"disabled\")) for e in settings[\"engines\"] if isinstance(e, dict) and e.get(\"name\") in (\"bing\", \"brave\", \"yahoo\", \"yandex\", \"naver\", \"mwmbl\", \"wiby\", \"360search\")]"'
+  - name: bing
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: yandex
+    disabled: false
+  - name: naver
+    disabled: false
+  - name: mwmbl
+    disabled: false
+  - name: wiby
+    disabled: false
+  - name: 360search
+    disabled: false
