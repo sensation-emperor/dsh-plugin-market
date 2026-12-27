@@ -30,3 +30,11 @@
   config:
     searchProvider: web-researcher
     fetchProvider: http
+
+# The plugin replaces the built-in web tooling: the process-wide built-in
+# tool-web row would collide with this plugin's native `web_search` tool
+# (one definition per name). Web profiles disable that row themselves when
+# their presets take over; headless/base profiles need this override.
+- id: tool-web
+  name: '@deepseek-ai/dsh-tool-web'
+  disabled: true
