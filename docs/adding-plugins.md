@@ -1,13 +1,14 @@
 # Adding a plugin
 
-This catalog starts **empty**. Follow this checklist when the first real plugin is
-ready — nothing here invents data; every field must come from a source you have
-actually verified. The workflow supports npm-hosted bundles, Git-hosted bundles, Git
-monorepo packages, multiple versions, pinned commits, DSH compatibility ranges,
-localized text, icons, categories, labels, and numeric sort keys.
+The catalog now lists real plugins (two git-hosted packages plus npm bundles). Follow
+this checklist when adding the next one — nothing here invents data; every field must
+come from a source you have actually verified. The workflow supports npm-hosted bundles,
+Git-hosted bundles, Git monorepo packages, multiple versions, pinned commits, DSH
+compatibility ranges, localized text, icons, categories, labels, and numeric sort keys.
 
-> The infrastructure is implemented and tested; the plugin workflow below has not
-> been exercised end-to-end with a real plugin yet (there are none).
+> The infrastructure is implemented, tested, and **exercised end-to-end**: the git-hosted
+> packages `dsh-plugin-websearch` and `dsh-local-searxng` were listed, installed from this
+> index by commit pin, and their tools verified in live DSH sessions.
 
 ## 0. Before you list anything
 

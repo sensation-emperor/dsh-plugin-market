@@ -5,11 +5,13 @@ one static JSON catalog in the official DSH plugin index format 1, validated wit
 official DSH validator, and published over HTTPS via GitHub Pages for DSH's
 *Custom plugin indexes* feature (the **Discover** tab).
 
-**Marketplace status: first plugins listed.** The catalog lists `dsh-local-searxng`
-(self-hosted SearXNG search, git-hosted in `packages/dsh-local-searxng`) plus the
-npm packages `@liustack/modlens` and `@nanmicoder/dsh-agent-teams`. Every listing
-was verified against the real package/repo before being added; see
-`docs/adding-plugins.md`.
+**Marketplace status: live with 4 plugins.** The catalog lists `dsh-plugin-websearch`
+(complete local web-research suite — SearXNG + Crawl4AI + Valkey + FastMCP stack with five
+tools, git-hosted in `packages/dsh-plugin-websearch`), `dsh-local-searxng` (self-hosted
+SearXNG search, git-hosted in `packages/dsh-local-searxng`), plus the npm packages
+`@liustack/modlens` and `@nanmicoder/dsh-agent-teams`. Every listing was verified against
+the real package/repo before being added and the git-hosted packages were installed and
+exercised end-to-end from this index; see `docs/adding-plugins.md`.
 
 ## Repository overview
 
@@ -18,6 +20,7 @@ dsh-plugin-market/
 ├── index.json                      # THE product: DSH format 1 index
 ├── sources/plugins.json            # human-maintained source catalog (build input)
 ├── schemas/index.schema.json       # structural JSON Schema companion
+├── packages/dsh-plugin-websearch/  # git-hosted plugin package (installable by commit)
 ├── packages/dsh-local-searxng/     # git-hosted plugin package (installable by commit)
 ├── scripts/
 │   ├── validate-index.mjs          # npm run validate
@@ -54,7 +57,6 @@ Validation mirrors how DSH itself reads an index: strict UTF-8 decode, 128 MiB
 bound, JSON parse, JSON Schema, then `parseMarketIndex()` from
 `@deepseek-ai/dsh-plugin-market-index` 0.3.0-rc.4 — the same executable rule set the
 DSH reader applies. The empty catalog is explicitly validated and tested.
-
 ## Published index URL
 
 The index is deployed and verified (2xx, zero redirects):

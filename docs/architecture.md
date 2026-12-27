@@ -55,9 +55,13 @@ user confirmation.
   display metadata. DSH checks the *format* but not the *claims* — it is the
   publisher's job to verify every entry before listing it (see
   `docs/adding-plugins.md` and `SECURITY.md`).
-- **Plugin sources live elsewhere.** Installation happens from the npm registry or
-  Git URLs named in each version's `source`. This repository hosts only the
-  catalog; it never mirrors, re-bundles, or executes plugin code.
+- **Plugin sources live elsewhere — with two exceptions.** Installation happens from
+  the npm registry or Git URLs named in each version's `source`. This repository also
+  **hosts two git packages in-tree** (`packages/dsh-plugin-websearch`,
+  `packages/dsh-local-searxng`): their `source` entries pin exact commits of this same
+  repository with a `path` into `packages/`, so an install checks out the named commit
+  and installs the package directory. The catalog code is still never executed by the
+  market tooling.
 - **Hosting is stateless.** GitHub Pages serves files; it cannot alter them. The
   published URL must answer with 2xx and no redirect, which GitHub Pages satisfies
   for project pages served at `https://<user>.github.io/<repo>/…`.

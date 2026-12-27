@@ -1,43 +1,41 @@
-﻿{
-    "name":  "dsh-plugin-websearch",
-    "version":  "1.1.0",
-    "description":  "Complete local web-research suite for DeepSeek Harness: web_search, fetch_page, fetch_pages_batch, navigate_page and deep_research tools plus a ctx.web search provider and the web-research skill, backed by a local Docker stack (SearXNG + Crawl4AI + Valkey + FastMCP MCP server).",
-    "type":  "module",
-    "main":  "./index.js",
-    "exports":  {
-                    ".":  "./index.js",
-                    "./locale/*.json":  "./locale/*.json",
-                    "./icon":  "./icon.svg",
-                    "./skill.md":  "./skill.md",
-                    "./package.json":  "./package.json"
-                },
-    "files":  [
-                  "index.js",
-                  "skill.md",
-                  "cordis.patch.yml",
-                  "locale",
-                  "docs",
-                  "deploy",
-                  "icon.svg",
-                  "LICENSE"
-              ],
-    "license":  "MIT",
-    "engines":  {
-                    "node":  "\u003e=18.0.0",
-                    "dsh":  "\u003e=0.4.0-rc.1"
-                },
-    "dsh":  {
-                "bundle":  {
-                               "patch":  "./cordis.patch.yml"
-                           }
-            },
-    "peerDependencies":  {
-                             "@deepseek-ai/cordis":  "~4.3.0",
-                             "@deepseek-ai/dsh-web":  "0.4.0-rc.1",
-                             "@deepseek-ai/dsh-mcp-client":  "0.4.0-rc.1",
-                             "@deepseek-ai/dsh-skill":  "0.4.0-rc.1"
-                         },
-    "scripts":  {
-                    "test:backend":  "node deploy/mcp-server/tests/test_unit.py 2\u003e/dev/null || python3 deploy/mcp-server/tests/test_unit.py"
-                }
+{
+  "name": "dsh-plugin-websearch",
+  "version": "1.1.0",
+  "description": "Complete local web-research suite for DeepSeek Harness: web_search, fetch_page, fetch_pages_batch, navigate_page and deep_research tools plus a ctx.web search provider and the web-research skill, backed by a local Docker stack (SearXNG + Crawl4AI + Valkey + FastMCP MCP server).",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./skill.md": "./skill.md",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "skill.md",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "deploy",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "dsh": ">=0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-web": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-mcp-client": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-skill": "0.4.0-rc.1"
+  }
 }

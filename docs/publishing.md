@@ -97,7 +97,9 @@ After a successful deploy (Actions tab → *Deploy to GitHub Pages* → green), 
 
 3. **In DSH:** enable the *Custom plugin indexes* experimental bundle, add the URL
    under Discover → **Add index source…**, and confirm the market title
-   "Personal DSH Plugin Market" appears with an empty plugin list.
+   "Personal DSH Plugin Market" appears with its plugin cards
+   (`dsh-plugin-websearch`, `dsh-local-searxng`, `@liustack/modlens`,
+   `@nanmicoder/dsh-agent-teams`).
 
 ## Custom domains
 
