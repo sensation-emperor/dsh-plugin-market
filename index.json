@@ -103,7 +103,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sensation-emperor/dsh-plugin-market",
-            "commit": "a8f996d9abebad57e5161bfe4b2108b55d162602",
+            "commit": "c8c3885c767b1e1862cfaaf3bfacd9e420c50928",
             "path": "packages/dsh-plugin-websearch"
           },
           "engines": {
