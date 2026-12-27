@@ -6,5 +6,166 @@
   "description": {
     "en": "A personal collection of DeepSeek Harness plugins."
   },
-  "plugins": []
+  "metadata": {
+    "categories": {
+      "search": {
+        "title": {
+          "en": "Search"
+        }
+      },
+      "tools": {
+        "title": {
+          "en": "Tools"
+        }
+      },
+      "agents": {
+        "title": {
+          "en": "Agents"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-local-searxng",
+      "title": {
+        "en": "Local SearXNG search"
+      },
+      "description": {
+        "en": "Self-hosted internet search through your local SearXNG instance. No paid search API, no search credentials, no external plugin service."
+      },
+      "icon": "icons/dsh-local-searxng.svg",
+      "author": "sensation-emperor",
+      "homepage": "https://github.com/sensation-emperor/dsh-plugin-market#readme",
+      "repository": {
+        "url": "https://github.com/sensation-emperor/dsh-plugin-market",
+        "directory": "packages/dsh-local-searxng"
+      },
+      "metadata": {
+        "category": "search",
+        "keywords": [
+          "search",
+          "searxng",
+          "self-hosted",
+          "local",
+          "privacy"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1798365600,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-plugin-market",
+            "commit": "e637f95f22cb44f6dd4a906f1a92d0b86a40e8c4",
+            "path": "packages/dsh-local-searxng"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@liustack/modlens",
+      "title": {
+        "en": "Modlens"
+      },
+      "description": {
+        "en": "Plug-in vision for text-only LLMs, powered by the free Antigravity CLI."
+      },
+      "author": "Leon Liu",
+      "homepage": "https://github.com/liustack/modlens#readme",
+      "repository": {
+        "url": "https://github.com/liustack/modlens"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "vision",
+          "multimodal",
+          "antigravity"
+        ]
+      },
+      "versions": [
+        {
+          "version": "3.28.1",
+          "publishTimestamp": 1796724182,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "3.28.0",
+          "publishTimestamp": 1796723271,
+          "source": {
+            "type": "npm"
+          }
+        },
+        {
+          "version": "3.27.1",
+          "publishTimestamp": 1792092100,
+          "source": {
+            "type": "npm"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@nanmicoder/dsh-agent-teams",
+      "title": {
+        "en": "AgentTeams"
+      },
+      "description": {
+        "en": "AgentTeams for DeepSeek Harness: multi-agent team collaboration (captain, members, tasks with dependencies, messaging) driven by natural language, with a tree monitor in the web GUI."
+      },
+      "author": "Relakkes",
+      "homepage": "https://github.com/NanmiCoder/dsh-agent-teams#readme",
+      "repository": {
+        "url": "https://github.com/NanmiCoder/dsh-agent-teams"
+      },
+      "metadata": {
+        "category": "agents",
+        "keywords": [
+          "agents",
+          "teams",
+          "collaboration",
+          "multi-agent"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.34",
+          "publishTimestamp": 1797187460,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.1.2-alpha.2"
+          }
+        },
+        {
+          "version": "0.1.33",
+          "publishTimestamp": 1796810645,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.1.2-alpha.2"
+          }
+        },
+        {
+          "version": "0.1.32",
+          "publishTimestamp": 1796118216,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.1.2-alpha.2"
+          }
+        }
+      ]
+    }
+  ]
 }

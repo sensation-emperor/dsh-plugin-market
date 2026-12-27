@@ -84,10 +84,12 @@ function dirname(path) {
   return path.replace(/[\\/][^\\/]+$/u, '');
 }
 
-test('validate accepts the shipped empty catalog', () => {
+test('validate accepts the shipped catalog', () => {
   const { stdout } = expectOk(VALIDATE_SCRIPT, [INDEX_PATH]);
   assert.match(stdout, /valid/u);
-  assert.match(stdout, /0 plugins \(empty catalog\)/u);
+  // The shipped index is the live catalog; assert the count it actually has.
+  const count = JSON.parse(readFileSync(INDEX_PATH, 'utf8')).plugins.length;
+  assert.match(stdout, new RegExp(`${count} plugin`));
 });
 
 test('validate rejects invalid JSON', () => {
