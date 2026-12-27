@@ -1,6 +1,6 @@
 {
   "name": "dsh-local-searxng",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Self-hosted internet search through your local SearXNG instance. No paid search API, no search credentials, no external plugin service.",
   "type": "module",
   "main": "./lib/index.js",

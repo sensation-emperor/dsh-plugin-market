@@ -31,6 +31,7 @@ export const inject = ['web', 'tools', 'skills']
 
 // The official config schema is optional: without '@deepseek-ai/schemastery'
 // resolvable from this package, the plugin still works with plain defaults.
+// (devDependency + peerDependency; resolves in DSH profiles and dev setups.)
 let z = null
 try {
   z = (await import('@deepseek-ai/schemastery')).default
@@ -143,7 +144,9 @@ class McpClient {
       const detail = await response.text().catch(() => '')
       throw new MCPCallError(
         response.status === 401 ? 'unauthorized' : 'websearch_http_error',
-        `WebSearch MCP server answered ${response.status} ${response.statusText}: ${detail.slice(0, 300)}`,
+        response.status === 401
+          ? 'WebSearch MCP server rejected the request (401). Set the plugin `token` config to the stack MCP_AUTH_TOKEN value, or clear MCP_AUTH_TOKEN in the stack .env.'
+          : `WebSearch MCP server answered ${response.status} ${response.statusText}: ${detail.slice(0, 300)}`,
       )
     }
 

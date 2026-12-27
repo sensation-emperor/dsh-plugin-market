@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-websearch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Complete local web-research suite for DeepSeek Harness: web_search, fetch_page, fetch_pages_batch, navigate_page and deep_research tools plus a ctx.web search provider and the web-research skill, backed by a local Docker stack (SearXNG + Crawl4AI + Valkey + FastMCP MCP server).",
   "type": "module",
   "main": "./index.js",
@@ -36,6 +36,11 @@
     "@deepseek-ai/cordis": "~4.3.0",
     "@deepseek-ai/dsh-web": "0.4.0-rc.1",
     "@deepseek-ai/dsh-mcp-client": "0.4.0-rc.1",
-    "@deepseek-ai/dsh-skill": "0.4.0-rc.1"
+    "@deepseek-ai/dsh-skill": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.21.0"
+  },
+  "scripts": {
+    "test:contract": "node deploy/mcp-server/tests/test_dsh_plugin.mjs",
+    "test:backend": "uv run --python 3.12 --no-project --with-requirements deploy/mcp-server/requirements.txt --with pytest --with pytest-asyncio python -m pytest -p no:cacheprovider deploy/mcp-server/tests/test_unit.py -v"
   }
 }

@@ -34,6 +34,16 @@ concurrency, and an optional result cache are all configurable per plugin
 config; see the detail page (**Local SearXNG search → Details**) for the full
 field list. Changes apply to the next search without a restart.
 
+## Need more than search?
+
+The same marketplace also lists **Web research suite** (`dsh-plugin-websearch`) —
+the full stack this package grew out of: five research tools (`web_search`,
+`fetch_page` with PDF and browser fallback, `fetch_pages_batch`,
+`navigate_page` browser automation, `deep_research`), a `ctx.web` search
+provider, and the `web-research` skill, backed by SearXNG + Crawl4AI + Valkey +
+a FastMCP MCP server. Install that package instead when you want content
+fetching and deep research, not just search results.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
