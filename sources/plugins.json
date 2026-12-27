@@ -29,6 +29,32 @@
       ]
     },
     {
+      "name": "dsh-plugin-websearch",
+      "title": { "en": "Web research suite" },
+      "description": { "en": "Complete local web-research stack: web_search, fetch_page, fetch_pages_batch, navigate_page and deep_research tools, a ctx.web search provider and the web-research skill, backed by a local Docker stack (SearXNG + Crawl4AI + Valkey + FastMCP MCP server). All localhost-bound, no paid APIs." },
+      "icon": "icons/dsh-plugin-websearch.svg",
+      "author": "sensation-emperor",
+      "homepage": "https://github.com/sensation-emperor/dsh-plugin-market#readme",
+      "repository": { "url": "https://github.com/sensation-emperor/dsh-plugin-market", "directory": "packages/dsh-plugin-websearch" },
+      "metadata": {
+        "category": "search",
+        "keywords": ["search", "web-research", "searxng", "crawl4ai", "mcp", "self-hosted", "local", "deep-research", "browser-automation"]
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "publishTimestamp": 1798452000,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-plugin-market",
+            "commit": "a8f996d9abebad57e5161bfe4b2108b55d162602",
+            "path": "packages/dsh-plugin-websearch"
+          },
+          "engines": { "dsh": ">=0.4.0-rc.1" }
+        }
+      ]
+    },
+    {
       "name": "@liustack/modlens",
       "title": { "en": "Modlens" },
       "description": { "en": "Plug-in vision for text-only LLMs, powered by the free Antigravity CLI." },
