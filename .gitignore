@@ -16,3 +16,6 @@ Thumbs.db
 # Keep editor config out of the published repository
 .vscode/
 .idea/
+
+# local deploy secrets
+packages/*/deploy/.env
