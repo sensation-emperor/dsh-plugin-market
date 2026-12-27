@@ -53,6 +53,19 @@
       },
       "versions": [
         {
+          "version": "0.3.0",
+          "publishTimestamp": 1798466400,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-plugin-market",
+            "commit": "bd0152c4e3bc23a65f5933df161fd07811be8124",
+            "path": "packages/dsh-local-searxng"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        },
+        {
           "version": "0.2.0",
           "publishTimestamp": 1798365600,
           "source": {
@@ -97,6 +110,19 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1798466400,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-plugin-market",
+            "commit": "bd0152c4e3bc23a65f5933df161fd07811be8124",
+            "path": "packages/dsh-plugin-websearch"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        },
         {
           "version": "1.1.0",
           "publishTimestamp": 1798452000,
