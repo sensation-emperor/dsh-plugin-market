@@ -1,0 +1,40 @@
+use_default_settings: true
+
+server:
+  secret_key: "${SEARXNG_SECRET:-change-me-in-env}"
+  limiter: false
+  image_proxy: false
+
+redis:
+  url: redis://valkey:6379/1
+
+search:
+  formats:
+    - html
+    - json
+
+engines:
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: wikipedia
+    disabled: false
+  - name: github
+    disabled: false
+  - name: arxiv
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: qwant
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: marginalia
+    disabled: false
