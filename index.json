@@ -232,7 +232,7 @@
         "en": "Chrome DevTools"
       },
       "description": {
-        "en": "Chrome DevTools MCP for DeepSeek Harness: per-session Chromium automation and debugging (navigate, inspect, click, fill, screenshot, network, console, performance, Lighthouse) plus seven agent skills for accessibility, cookies, LCP, DevTools UI review, memory leaks, and troubleshooting."
+        "en": "Chrome DevTools MCP for DeepSeek Harness: seven agent skills (accessibility, cookies, LCP, DevTools UI review, memory leaks, troubleshooting) that activate the browser tool suite (navigate, inspect, click, fill, screenshot, network, console, performance, Lighthouse) for a conversation after a skill loads — the same activation contract the Office tools use."
       },
       "icon": "icons/chrome-devtools-plugin.svg",
       "author": "sensation-emperor",
@@ -253,10 +253,23 @@
           "lighthouse",
           "a11y",
           "cookies",
-          "lcp"
+          "lcp",
+          "skill-activated"
         ]
       },
       "versions": [
+        {
+          "version": "2.0.0",
+          "publishTimestamp": 1798489306,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-chrome-devtools",
+            "commit": "1c9b42d15c2be7cde5cd83e46e8ad2ed1b37bd92"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        },
         {
           "version": "1.0.2",
           "publishTimestamp": 1798478880,
