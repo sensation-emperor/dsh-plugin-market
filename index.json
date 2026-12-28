@@ -337,6 +337,48 @@
           }
         }
       ]
+    },
+    {
+      "name": "android-cli-plugin",
+      "title": {
+        "en": "Android CLI"
+      },
+      "description": {
+        "en": "Android development for agent workflows: the android-cli skill teaches agents to install and drive Google's Android CLI — scaffold projects, run and install apps, manage AVDs and SDK packages, inspect live UI layouts, capture screenshots, evaluate journeys, and search official Android documentation."
+      },
+      "icon": "icons/android-cli-plugin.svg",
+      "author": "sensation-emperor",
+      "homepage": "https://github.com/sensation-emperor/android-cli-plugin#readme",
+      "repository": {
+        "url": "https://github.com/sensation-emperor/android-cli-plugin"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "android",
+          "mobile",
+          "sdk",
+          "emulator",
+          "device",
+          "cli",
+          "agent-skills",
+          "android-cli"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798482130,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/android-cli-plugin",
+            "commit": "26e0dd210c0c141062688b32b50e721f466c3fae"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        }
+      ]
     }
   ]
 }
