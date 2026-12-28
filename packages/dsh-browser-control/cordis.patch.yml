@@ -8,8 +8,12 @@
 # The provider launches a separate isolated Chromium per live session
 # (headless: false keeps the window visible; the browser uses an in-memory
 # profile and never touches the user's personal Chrome).
-# executablePath: set it on the browseruse-playwright row only if upstream
-# discovery cannot find Chrome (typical Windows path shown commented out).
+#
+# executablePath auto-detects an installed Google Chrome / Chromium at the
+# common per-platform locations at profile-load time (evaluated once by the
+# launcher). If none is found it stays unset and the provider falls back to
+# upstream discovery — which needs a Playwright browser cache; see the
+# browser-control skill's troubleshooting section for that fallback.
 
 - insert:
     - id: browseruse
@@ -20,4 +24,4 @@
       config:
         mode: launch
         headless: false
-        # executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        executablePath: !!js "['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', process.env.LOCALAPPDATA + '/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => { try { return process.getBuiltinModule('node:fs').existsSync(p) } catch { return false } })"
