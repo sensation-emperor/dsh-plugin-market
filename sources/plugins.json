@@ -153,6 +153,16 @@
             "commit": "7c030d5aea65a7056ad14a5f2b3673af5b96ddfd"
           },
           "engines": { "dsh": ">=0.4.0-rc.1" }
+        },
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1798478880,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-chrome-devtools",
+            "commit": "dcdcb689ff47f3dede18cf8ac081a18923850857"
+          },
+          "engines": { "dsh": ">=0.4.0-rc.1" }
         }
       ]
     },
