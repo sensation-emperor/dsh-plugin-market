@@ -227,6 +227,51 @@
       ]
     },
     {
+      "name": "chrome-devtools-plugin",
+      "title": {
+        "en": "Chrome DevTools"
+      },
+      "description": {
+        "en": "Chrome DevTools MCP for DeepSeek Harness: per-session Chromium automation and debugging (navigate, inspect, click, fill, screenshot, network, console, performance, Lighthouse) plus seven agent skills for accessibility, cookies, LCP, DevTools UI review, memory leaks, and troubleshooting."
+      },
+      "icon": "icons/chrome-devtools-plugin.svg",
+      "author": "sensation-emperor",
+      "homepage": "https://github.com/sensation-emperor/dsh-chrome-devtools#readme",
+      "repository": {
+        "url": "https://github.com/sensation-emperor/dsh-chrome-devtools"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "chrome",
+          "devtools",
+          "mcp",
+          "browser",
+          "automation",
+          "debugging",
+          "performance",
+          "lighthouse",
+          "a11y",
+          "cookies",
+          "lcp"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798469914,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sensation-emperor/dsh-chrome-devtools",
+            "commit": "7c030d5aea65a7056ad14a5f2b3673af5b96ddfd"
+          },
+          "engines": {
+            "dsh": ">=0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
       "name": "@nanmicoder/dsh-agent-teams",
       "title": {
         "en": "AgentTeams"
