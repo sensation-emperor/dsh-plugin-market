@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Browser control (Playwright)",
+    "description": "Official DSH Browser Use with the Playwright MCP provider, pre-wired: per-session isolated Chromium with navigate, inspect, click, fill, screenshot and tab tools, plus the browser-control skill and the maintainer setup runbook.",
+    "detail": "docs/DETAIL.md"
+  }
+}

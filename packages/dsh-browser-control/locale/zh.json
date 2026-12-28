@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "浏览器控制（Playwright）",
+    "description": "官方 DSH Browser Use 与 Playwright MCP 提供程序的预接线打包：每会话隔离 Chromium，提供导航、检查、点击、填写、截图与标签页工具，并附带 browser-control 技能与维护者安装手册。",
+    "detail": "docs/DETAIL.md"
+  }
+}

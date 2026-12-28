@@ -1,0 +1,23 @@
+# dsh-browser-control bundle patch.
+#
+# Mounts DSH's official Browser Use subsystem as one installable bundle:
+# the npm dependencies of this package provide @deepseek-ai/dsh-browser-use
+# (shared service, one provider slot) and the experimental Playwright MCP
+# provider; the rows below mount them into the composition.
+#
+# The provider launches a separate isolated Chromium per live session
+# (headless: false keeps the window visible; the browser uses an in-memory
+# profile and never touches the user's personal Chrome).
+# executablePath: set it on the browseruse-playwright row only if upstream
+# discovery cannot find Chrome (typical Windows path shown commented out).
+
+- insert:
+    - id: browseruse
+      name: "@deepseek-ai/dsh-browser-use"
+
+    - id: browseruse-playwright
+      name: "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp"
+      config:
+        mode: launch
+        headless: false
+        # executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"

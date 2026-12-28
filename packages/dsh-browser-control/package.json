@@ -1,0 +1,43 @@
+{
+    "name":  "dsh-browser-control",
+    "version":  "1.0.0",
+    "description":  "Official DSH Browser Use with the experimental Playwright MCP provider, pre-wired as one installable bundle: per-session isolated Chromium browser tools (navigate, click, fill, screenshot, tabs) plus the browser-control skill, with the maintainer install/rollback runbook.",
+    "type":  "module",
+    "main":  "./index.js",
+    "exports":  {
+                    ".":  "./index.js",
+                    "./locale/*.json":  "./locale/*.json",
+                    "./icon":  "./icon.svg",
+                    "./skill.md":  "./skill.md",
+                    "./package.json":  "./package.json"
+                },
+    "files":  [
+                  "index.js",
+                  "skill.md",
+                  "cordis.patch.yml",
+                  "locale",
+                  "docs",
+                  "icon.svg",
+                  "README.md",
+                  "LICENSE"
+              ],
+    "license":  "MIT",
+    "engines":  {
+                    "node":  "\u003e=22.19.0",
+                    "dsh":  "\u003e=0.4.0-rc.1"
+                },
+    "dependencies":  {
+                         "@deepseek-ai/dsh-browser-use":  "0.4.0-rc.1",
+                         "@deepseek-ai/dsh-experimental-browser-use-playwright-mcp":  "0.4.0-rc.1"
+                     },
+    "peerDependencies":  {
+                             "@deepseek-ai/cordis":  "~4.3.0",
+                             "@deepseek-ai/dsh-skill":  "0.4.0-rc.1",
+                             "@deepseek-ai/dsh-tools":  "0.4.0-rc.1"
+                         },
+    "dsh":  {
+                "bundle":  {
+                               "patch":  "./cordis.patch.yml"
+                           }
+            }
+}
