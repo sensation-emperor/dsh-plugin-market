@@ -95,7 +95,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/sensation-emperor/dsh-plugin-market",
-            "commit": "6d4bac88e816ef7dee1fd700b5d07d401b037dc3",
+            "commit": "46008c871c1274e933a2198b848841da1617ffdd",
             "path": "packages/dsh-browser-control"
           },
           "engines": { "dsh": ">=0.4.0-rc.1" }
